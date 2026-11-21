@@ -1,0 +1,6 @@
+card,status,format,model,fidelity_psnr,color_shift,sharpness_gain,texture_retention,halo_rate,esrgan_coverage,comp_psnr,t_total_s,dst_bytes,rel,reason
+me1_ptbr_186,ok,BC7,realesr-animevideov3,32.49,1.297,1.0448,0.9949,0.1777,0.4157,41.44,23.4,6562601,me1_ptbr_186/3affdca05daf0c839b16fcf4465d0386/__data,
+sm2_ptbr_169,ok,BC7,realesr-animevideov3,41.38,0.319,0.9416,0.9949,0.1362,0.1028,48.96,22.5,6562497,sm2_ptbr_169/1fd1b330301ace5f75ac969adc0aeb17/__data,
+sv1_ptbr_186,ok,BC7,realesr-animevideov3,35.6,0.976,1.0381,0.9975,0.1653,0.2044,46.23,22.4,5514065,sv1_ptbr_186/f9011eac9230ce85b3f01deb060128eb/__data,
+sv6_ptbr_095,ok,BC7,realesr-animevideov3,35.6,0.923,1.0008,0.9951,0.092,0.2882,45.37,22.6,5776545,sv6_ptbr_095/b50749c64074c70f1b3e24f7b3d8ca11/__data,
+swsh9_ptbr_186,ok,BC7,realesr-animevideov3,36.59,0.751,1.0018,0.9962,0.1652,0.1894,45.81,22.4,6562529,swsh9_ptbr_186/6ea9a15fade1269e61a2c71af5712ad0/__data,

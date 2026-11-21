@@ -1,0 +1,22 @@
+{
+  "version": "ref-lanczos-bc7",
+  "model": "realesr-general-x4v3",
+  "card_width": 733,
+  "card_height": 1024,
+  "out_size": 2048,
+  "blend": {
+    "mode": "lanczos",
+    "grad_low": 0.25,
+    "grad_range": 0.35,
+    "dilate_px": 3,
+    "blur_sigma": 1.2,
+    "esrgan_weight": 1.0
+  },
+  "anti_halo": {
+    "enabled": true,
+    "margin": 4
+  },
+  "texture_format": "BC7",
+  "bc7_refine": 2,
+  "esrgan_tile": 96
+}

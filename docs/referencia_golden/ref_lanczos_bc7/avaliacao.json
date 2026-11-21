@@ -1,0 +1,38 @@
+{
+  "config": "ref-lanczos-bc7",
+  "cards_ok": 5,
+  "errors": 0,
+  "verdict": "REVISAR",
+  "medians": {
+    "fidelity_psnr": 40.69,
+    "color_shift": 0.075,
+    "sharpness_gain": 1.0,
+    "texture_retention": 1.0,
+    "halo_rate": 0.0,
+    "esrgan_coverage": 0.204,
+    "comp_psnr": 47.76,
+    "t_total_s": 7.7
+  },
+  "flag_counts": {
+    "FIDELIDADE": 0,
+    "COR": 0,
+    "NITIDEZ": 4,
+    "TEXTURA": 0,
+    "HALO": 0,
+    "COMPRESSAO": 0
+  },
+  "flags": {
+    "me1_ptbr_186": [
+      "NITIDEZ"
+    ],
+    "sv1_ptbr_186": [
+      "NITIDEZ"
+    ],
+    "sv6_ptbr_095": [
+      "NITIDEZ"
+    ],
+    "swsh9_ptbr_186": [
+      "NITIDEZ"
+    ]
+  }
+}

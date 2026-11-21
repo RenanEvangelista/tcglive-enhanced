@@ -1,0 +1,6 @@
+card,status,format,model,fidelity_psnr,color_shift,sharpness_gain,texture_retention,halo_rate,esrgan_coverage,comp_psnr,t_total_s,dst_bytes,rel,reason
+me1_ptbr_186,ok,BC7,realesr-general-x4v3,39.34,0.084,1.0,1.0,0.0,0.4157,44.31,8.2,6562601,me1_ptbr_186/3affdca05daf0c839b16fcf4465d0386/__data,
+sm2_ptbr_169,ok,BC7,realesr-general-x4v3,46.59,0.08,1.0,1.0,0.0,0.1028,50.66,7.7,6562497,sm2_ptbr_169/1fd1b330301ace5f75ac969adc0aeb17/__data,
+sv1_ptbr_186,ok,BC7,realesr-general-x4v3,42.16,0.075,1.0,1.0,0.0,0.2044,47.94,7.6,5514065,sv1_ptbr_186/f9011eac9230ce85b3f01deb060128eb/__data,
+sv6_ptbr_095,ok,BC7,realesr-general-x4v3,40.69,0.048,1.0,1.0,0.0,0.2882,47.76,7.5,5776545,sv6_ptbr_095/b50749c64074c70f1b3e24f7b3d8ca11/__data,
+swsh9_ptbr_186,ok,BC7,realesr-general-x4v3,40.22,0.071,1.0,1.0,0.0,0.1894,47.14,7.7,6562529,swsh9_ptbr_186/6ea9a15fade1269e61a2c71af5712ad0/__data,

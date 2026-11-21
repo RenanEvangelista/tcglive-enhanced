@@ -1,0 +1,25 @@
+{
+  "config": "v1-hibrido-bc7",
+  "cards_ok": 5,
+  "errors": 0,
+  "verdict": "OK",
+  "medians": {
+    "fidelity_psnr": 34.64,
+    "color_shift": 0.428,
+    "sharpness_gain": 1.069,
+    "texture_retention": 0.995,
+    "halo_rate": 0.225,
+    "esrgan_coverage": 0.204,
+    "comp_psnr": 46.15,
+    "t_total_s": 35.7
+  },
+  "flag_counts": {
+    "FIDELIDADE": 0,
+    "COR": 0,
+    "NITIDEZ": 0,
+    "TEXTURA": 0,
+    "HALO": 0,
+    "COMPRESSAO": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,39 @@
+# --- Assets do jogo: NUNCA versionar (copyright + tamanho) ---
+*.bundle
+__data
+globalgamemanagers
+globalgamemanagers.*
+*.assets
+*.resS
+processed/
+processed_assets/
+_backup*/
+_staging/
+cache/
+*.pokemon
+# cartas/renders
+*.png
+*.jpg
+*.jpeg
+*.webp
+# --- Pesos de modelo (baixados via models/README) ---
+*.pth
+*.onnx
+*.bin
+# --- Dados locais gerados ---
+card_map.csv
+card_map.json
+assets_map.csv
+assets_map.json
+*.jsonl
+out/
+runs/
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+# --- OS ---
+.DS_Store
+Thumbs.db

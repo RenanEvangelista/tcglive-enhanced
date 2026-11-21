@@ -1,0 +1,45 @@
+{
+  "config": "ref-esrgan-puro-bc7",
+  "cards_ok": 5,
+  "errors": 0,
+  "verdict": "REVISAR",
+  "medians": {
+    "fidelity_psnr": 31.75,
+    "color_shift": 1.298,
+    "sharpness_gain": 1.14,
+    "texture_retention": 0.481,
+    "halo_rate": 0.225,
+    "esrgan_coverage": 0.204,
+    "comp_psnr": 44.6,
+    "t_total_s": 36.2
+  },
+  "flag_counts": {
+    "FIDELIDADE": 1,
+    "COR": 4,
+    "NITIDEZ": 0,
+    "TEXTURA": 4,
+    "HALO": 0,
+    "COMPRESSAO": 0
+  },
+  "flags": {
+    "me1_ptbr_186": [
+      "FIDELIDADE",
+      "COR",
+      "TEXTURA"
+    ],
+    "sm2_ptbr_169": [
+      "COR",
+      "TEXTURA"
+    ],
+    "sv1_ptbr_186": [
+      "COR",
+      "TEXTURA"
+    ],
+    "sv6_ptbr_095": [
+      "TEXTURA"
+    ],
+    "swsh9_ptbr_186": [
+      "COR"
+    ]
+  }
+}

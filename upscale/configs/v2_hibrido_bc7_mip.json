@@ -1,0 +1,29 @@
+{
+  "version": "v2-hibrido-bc7-mip",
+  "model": "realesr-general-x4v3",
+  "card_width": 733,
+  "card_height": 1024,
+  "out_size": 2048,
+  "blend": {
+    "mode": "hybrid",
+    "grad_low": 0.25,
+    "grad_range": 0.35,
+    "dilate_px": 3,
+    "blur_sigma": 1.2,
+    "esrgan_weight": 1.0
+  },
+  "anti_halo": {
+    "enabled": true,
+    "margin": 4
+  },
+  "texture_format": "BC7",
+  "bc7_refine": 2,
+  "esrgan_tile": 96,
+  "mipmaps": {
+    "enabled": true,
+    "filter_mode": 2,
+    "aniso": 4,
+    "mip_bias": -0.5,
+    "ignore_mipmap_limit": true
+  }
+}
