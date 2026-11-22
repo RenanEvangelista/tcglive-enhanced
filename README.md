@@ -13,12 +13,32 @@ Duas frentes:
 2. **Ajustes de qualidade/desempenho** (`tweaks/`) — liga MSAA (anti-aliasing)
    e permite alternar o vSync, com patch cirúrgico no `globalgamemanagers`.
 
-> ⚠️ **Nota legal / escopo.** Este repositório contém **apenas código e
-> documentação** — ferramentas que *você* roda na *sua* cópia do jogo. Ele
-> **não** inclui nenhum asset do jogo: nem texturas de cartas, nem bundles 2K,
-> nem binários do Pokémon TCG Live. Esses arquivos são propriedade da The
-> Pokémon Company / Nintendo; mantenha-os só na sua máquina. O `.gitignore`
-> já bloqueia a entrada deles no repo. Use para fins pessoais.
+> ⚠️ **Nota legal / escopo.** Este repositório contém **código, documentação e
+> algumas imagens de comparação** — ferramentas que *você* roda na *sua* cópia do
+> jogo. Ele **não** distribui os assets do jogo: nem as texturas/bundles de cartas,
+> nem os binários do Pokémon TCG Live (o `.gitignore` bloqueia a entrada deles). As
+> poucas imagens em `docs/images/` são recortes pequenos usados só para ilustrar o
+> antes/depois do processamento. Cartas e arte são da The Pokémon Company / Nintendo;
+> este projeto é pessoal, **mantenha o repositório privado** e use para fins próprios.
+
+---
+
+## Resultados
+
+### Upscale: antes × depois
+Mesma região, lado a lado — à esquerda o **original 1024** esticado (como o jogo
+mostra hoje), à direita o **2048 nativo** do pipeline. O ganho aparece no texto e
+nos detalhes finos; em artes "pintura" é mais sutil, mas sem halo nem artefato.
+
+![Comparação de upscale, original 1024 vs 2048](docs/images/upscaling_antes_depois.png)
+
+### Compressão: DXT5 (atual) × BC7 (deste pipeline)
+As texturas são reempacotadas em **BC7** em vez de DXT5. As três primeiras linhas
+comparam recortes; a linha de baixo mostra o **erro de compressão amplificado 4×**
+(mais claro = mais erro): o DXT5 tem muito mais banding/ruído, o BC7 fica quase
+limpo. No Pokégear, o PSNR sobe de **37,5 dB (DXT5) para 46,3 dB (BC7)**.
+
+![Comparação de compressão DXT5 vs BC7](docs/images/compressao_dxt5_vs_bc7.png)
 
 ---
 

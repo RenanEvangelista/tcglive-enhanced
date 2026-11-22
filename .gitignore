@@ -37,3 +37,7 @@ env/
 # --- OS ---
 .DS_Store
 Thumbs.db
+
+# exceção: imagens curadas para o README (privado) — PNGs soltos seguem bloqueados
+!docs/images/
+!docs/images/*.png
