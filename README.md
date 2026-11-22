@@ -40,6 +40,18 @@ limpo. No Pokégear, o PSNR sobe de **37,5 dB (DXT5) para 46,3 dB (BC7)**.
 
 ![Comparação de compressão DXT5 vs BC7](docs/images/compressao_dxt5_vs_bc7.png)
 
+### Anti-aliasing: sem × com (MSAA 8x)
+Mesma carta (Gardevoir ex) inclinada no visualizador, antes e depois de ligar o
+MSAA pelo `tweaks/patch_quality.py`.
+
+![Carta com e sem anti-aliasing](docs/images/antialiasing_contexto.png)
+
+O efeito fica óbvio ampliando a **borda externa da carta contra o fundo** (uma
+aresta de geometria pura): sem AA ela vira uma escada de pixels; com MSAA 8x é
+uma linha lisa.
+
+![Zoom na borda: escada sem AA, linha lisa com AA](docs/images/antialiasing_borda.png)
+
 ---
 
 ## Como funciona (resumo)
