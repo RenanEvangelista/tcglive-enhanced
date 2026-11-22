@@ -1,68 +1,68 @@
-# tweaks — ajustes no globalgamemanagers
+# tweaks — globalgamemanagers patches
 
-Ajustes de qualidade/desempenho que vivem no `QualitySettings` do jogo, dentro
-de `...\Pokemon TCG Live_Data\globalgamemanagers`.
+Quality/performance tweaks that live in the game's `QualitySettings`, inside
+`...\Pokemon TCG Live_Data\globalgamemanagers`.
 
 ## patch_quality.py
 
-Liga/ajusta **MSAA (anti-aliasing)** e **vSync** com patch cirúrgico de bytes.
+Enables/adjusts **MSAA (anti-aliasing)** and **vSync** with a surgical byte-patch.
 
 ```bash
-# ver valores atuais e os offsets detectados (nao altera nada)
+# show current values and the detected offsets (changes nothing)
 python patch_quality.py --file "<globalgamemanagers>" --show
 
-# MSAA 8x nos dois niveis de qualidade, vSync desligado
+# MSAA 8x on both quality levels, vSync off
 python patch_quality.py --file "<globalgamemanagers>" --aa 8 --vsync 0
 
-# so vSync no nivel Ultra
+# vSync on, Ultra level only
 python patch_quality.py --file "<globalgamemanagers>" --vsync 1 --level ultra
 
-# reverter (usa o .bak criado no primeiro patch)
+# revert (uses the .bak created on the first patch)
 python patch_quality.py --file "<globalgamemanagers>" --restore
 ```
 
-- `--aa` aceita `0, 2, 4, 8` (MSAA). `--vsync` aceita `0` ou `1`.
-- Faz backup `.bak` automático na primeira vez.
-- Antes de gravar, confere que **só** os bytes previstos mudariam; se algo mais
-  mudasse, aborta sem escrever.
+- `--aa` accepts `0, 2, 4, 8` (MSAA). `--vsync` accepts `0` or `1`.
+- Creates a `.bak` backup automatically the first time.
+- Before writing, it checks that **only** the intended bytes would change; if
+  anything else would change, it aborts without writing.
 
-### Por que patch cirúrgico (e não reescrever o arquivo)
+### Why a surgical patch (and not rewriting the file)
 
-Reserializar o `globalgamemanagers` inteiro com UnityPy **muda o tamanho** do
-arquivo e pode corromper outros objetos (o `PlayerSettings` desta build, por
-exemplo, tem uma peculiaridade de typetree). Então aqui a gente só sobrescreve
-os 4 bytes do inteiro de cada campo, no lugar — nada mais é tocado.
+Re-serializing the whole `globalgamemanagers` with UnityPy **changes the file
+size** and can corrupt other objects (this build's `PlayerSettings`, for example,
+has a typetree quirk). So we overwrite only the 4 bytes of each field's integer,
+in place — nothing else is touched.
 
-### Offsets não são cravados (importante)
+### Offsets are not hardcoded (important)
 
-Os offsets dos campos mudam **a cada build do jogo**. O script **descobre
-sozinho** onde `vSyncCount` e `antiAliasing` ficam, para qualquer build, assim:
-muda o campo para um valor-sentinela, pede ao UnityPy para re-serializar só o
-objeto `QualitySettings`, e compara os bytes para achar o offset exato. Depois
-aplica o patch nesse offset. Ou seja: sobrevive a atualizações do jogo.
+Field offsets change with **every game build**. The script **locates them
+automatically**, for any build: it sets the field to a sentinel value, asks UnityPy
+to re-serialize just the `QualitySettings` object, and diffs the bytes to find the
+exact offset. Then it applies the patch there. In other words: it survives game
+updates.
 
-## O que cada ajuste faz
+## What each tweak does
 
-- **antiAliasing (MSAA):** suaviza as serrilhadas das bordas. `8` = 8x.
-  Numa iGPU (ex.: Radeon Vega) o custo é baixo porque a cena é leve.
-- **vSyncCount:** `0` destrava o limite de ~60fps (vai ao nativo da sua tela,
-  bom com FreeSync/G-Sync); `1` liga o vSync. É o ajuste de "sentir o jogo mais
-  fluido" se o monitor for de alta taxa de atualização.
+- **antiAliasing (MSAA):** smooths jagged edges. `8` = 8x. On an iGPU (e.g. Radeon
+  Vega) the cost is low because the scene is light.
+- **vSyncCount:** `0` unlocks the ~60fps cap (goes to your display's native rate,
+  good with FreeSync/G-Sync); `1` enables vSync. This is the tweak for making the
+  game feel smoother on a high-refresh monitor.
 
-## Notas de investigação (para referência)
+## Investigation notes (for reference)
 
-Coisas que apuramos olhando o `globalgamemanagers` desta build e que ajudam a
-decidir o que dá ou não para mexer:
+Things we found by inspecting this build's `globalgamemanagers`, which help decide
+what can and can't be changed:
 
-- **Resolução** NÃO está aqui — fica no registro do Windows (PlayerPrefs):
+- **Resolution** is NOT here — it lives in the Windows registry (PlayerPrefs):
   `HKEY_CURRENT_USER\Software\The Pokémon Company International\Pokémon Trading Card Game Live`,
-  chaves `Screenmanager Resolution Width/Height_h<hash>`.
-- **Color space:** a build renderiza em **Linear** (`m_ActiveColorSpace = 1`) —
-  base correta para cor.
-- **HDR de saída:** `useHDRDisplay = False` **e** `allowHDRDisplaySupport = False`,
-  com `m_ColorGamuts = [0]` (só sRGB). Ou seja, o suporte a HDR **não foi
-  compilado** nesta build; ligar o flag por patch não adiciona os shaders que
-  faltam — HDR real exigiria um rebuild do jogo. (Ver histórico no GUIA.)
-- Os campos `QualitySettings` desta build: 2 níveis (`Medium`, `Ultra`).
+  keys `Screenmanager Resolution Width/Height_h<hash>`.
+- **Color space:** the build renders in **Linear** (`m_ActiveColorSpace = 1`) — the
+  correct basis for color.
+- **HDR display output:** `useHDRDisplay = False` **and** `allowHDRDisplaySupport =
+  False`, with `m_ColorGamuts = [0]` (sRGB only). That means HDR support was **not
+  compiled** into this build; flipping the flag via patch does not add the missing
+  shaders — real HDR would require a game rebuild. (See history in GUIA.)
+- `QualitySettings` for this build: 2 levels (`Medium`, `Ultra`).
 
-> Como sempre: faça backup, teste, e use `--restore` se não gostar.
+> As always: make a backup, test, and use `--restore` if you don't like it.

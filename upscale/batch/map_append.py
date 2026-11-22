@@ -1,6 +1,6 @@
-# map_append.py <docs_dir> <cache_dir> : marca cartas de _staging/rows.tsv como
-# processada_2k no card_map (UPSERT: atualiza existentes e adiciona novas).
-# Evita o descompasso de rotulo que fazia cartas ja prontas reaparecerem como "novas".
+# map_append.py <docs_dir> <cache_dir> : marks cards from _staging/rows.tsv as
+# processada_2k in card_map (UPSERT: updates existing and adds new).
+# Avoids the label drift that made finished cards reappear as "new".
 import csv,json,os,sys
 from collections import Counter
 D,C=sys.argv[1],sys.argv[2]

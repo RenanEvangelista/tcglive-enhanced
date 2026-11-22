@@ -1,15 +1,15 @@
-# Modelo Real-ESRGAN
+# Real-ESRGAN model
 
-O pipeline usa o modelo **realesr-general-x4v3** (projeto Real-ESRGAN,
-licença BSD-3-Clause). Ele não é versionado aqui (binário ~17 MB); baixe:
+The pipeline uses the **realesr-general-x4v3** model (Real-ESRGAN project,
+BSD-3-Clause license). It is not versioned here (binary, ~17 MB); download it:
 
 ```bash
-# dentro de models/
+# inside models/
 curl -L -o realesr-general-x4v3.pth \
   https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
 ```
 
-Opcional (anime): `realesr-animevideov3.pth` do mesmo projeto.
+Optional (anime): `realesr-animevideov3.pth` from the same project.
 
-Aponte o caminho do modelo pelo ambiente/config do pipeline (ver
-`upscale/setup_env.sh` e `upscale/tcgup/esrgan.py`).
+Point the pipeline at the model path via the environment/config (see
+`upscale/setup_env.sh` and `upscale/tcgup/esrgan.py`).

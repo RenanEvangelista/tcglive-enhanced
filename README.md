@@ -1,139 +1,142 @@
 # tcglive-enhanced
 
-Melhorias de qualidade visual e desempenho para o **Pokémon TCG Live** (PC),
-feitas por cima dos próprios arquivos locais do jogo — sem tocar no servidor,
-sem rede, e de forma reversível.
+Visual-quality and performance improvements for **Pokémon TCG Live** (PC), applied
+on top of the game's own local files — no server access, no network, and fully
+reversible.
 
-Duas frentes:
+Two fronts:
 
-1. **Upscale de texturas** (`upscale/`) — as artes das cartas e assets
-   (tapete, sleeve, moeda, logo de coleção) são reprocessadas de 1024 para
-   2048 com um pipeline híbrido (Real-ESRGAN nas bordas + Lanczos nas áreas
-   lisas, recompressão BC7). Resultado: texto e arte bem mais nítidos.
-2. **Ajustes de qualidade/desempenho** (`tweaks/`) — liga MSAA (anti-aliasing)
-   e permite alternar o vSync, com patch cirúrgico no `globalgamemanagers`.
+1. **Texture upscaling** (`upscale/`) — card art and assets (playmat, card sleeve,
+   coin, set logo) are reprocessed from 1024 to 2048 with a hybrid pipeline
+   (Real-ESRGAN on edges + Lanczos on smooth areas, re-encoded as BC7). Result:
+   noticeably sharper text and art.
+2. **Quality/performance tweaks** (`tweaks/`) — enables MSAA (anti-aliasing) and
+   lets you toggle vSync, via a surgical byte-patch of `globalgamemanagers`.
 
-> ⚠️ **Nota legal / escopo.** Este repositório contém **código, documentação e
-> algumas imagens de comparação** — ferramentas que *você* roda na *sua* cópia do
-> jogo. Ele **não** distribui os assets do jogo: nem as texturas/bundles de cartas,
-> nem os binários do Pokémon TCG Live (o `.gitignore` bloqueia a entrada deles). As
-> poucas imagens em `docs/images/` são recortes pequenos usados só para ilustrar o
-> antes/depois do processamento. Cartas e arte são da The Pokémon Company / Nintendo;
-> este projeto é pessoal, **mantenha o repositório privado** e use para fins próprios.
-
----
-
-## Resultados
-
-### Upscale: antes × depois
-Mesma região, lado a lado — à esquerda o **original 1024** esticado (como o jogo
-mostra hoje), à direita o **2048 nativo** do pipeline. O ganho aparece no texto e
-nos detalhes finos; em artes "pintura" é mais sutil, mas sem halo nem artefato.
-
-![Comparação de upscale, original 1024 vs 2048](docs/images/upscaling_antes_depois.png)
-
-### Compressão: DXT5 (atual) × BC7 (deste pipeline)
-As texturas são reempacotadas em **BC7** em vez de DXT5. As três primeiras linhas
-comparam recortes; a linha de baixo mostra o **erro de compressão amplificado 4×**
-(mais claro = mais erro): o DXT5 tem muito mais banding/ruído, o BC7 fica quase
-limpo. No Pokégear, o PSNR sobe de **37,5 dB (DXT5) para 46,3 dB (BC7)**.
-
-![Comparação de compressão DXT5 vs BC7](docs/images/compressao_dxt5_vs_bc7.png)
-
-### Anti-aliasing: sem × com (MSAA 8x)
-Mesma carta (Gardevoir ex) inclinada no visualizador, antes e depois de ligar o
-MSAA pelo `tweaks/patch_quality.py`.
-
-![Carta com e sem anti-aliasing](docs/images/antialiasing_contexto.png)
-
-O efeito fica óbvio ampliando a **borda externa da carta contra o fundo** (uma
-aresta de geometria pura): sem AA ela vira uma escada de pixels; com MSAA 8x é
-uma linha lisa.
-
-![Zoom na borda: escada sem AA, linha lisa com AA](docs/images/antialiasing_borda.png)
+> ⚠️ **Legal note / scope.** This repository contains **code, documentation and a
+> few comparison images** — tools that *you* run on *your own* copy of the game. It
+> does **not** distribute the game's assets: no card textures/bundles, no Pokémon
+> TCG Live binaries (`.gitignore` blocks them). The few images in `docs/images/`
+> are small crops used only to illustrate the before/after of the processing. Cards
+> and artwork belong to The Pokémon Company / Nintendo; this is a personal project —
+> **keep the repository private** and use it for your own purposes only.
 
 ---
 
-## Como funciona (resumo)
+## Results
 
-O jogo guarda as artes como AssetBundles num cache local, baixados sob demanda:
+### Upscaling: before × after
+Same region, side by side — on the left the **original 1024** upscaled by the GPU
+(what the game shows today), on the right the pipeline's **native 2048**. The gain
+shows in text and fine detail; on painterly art it's subtler, but with no halos or
+artifacts.
+
+![Upscaling comparison, original 1024 vs 2048](docs/images/upscaling_antes_depois.png)
+
+### Compression: DXT5 (stock) × BC7 (this pipeline)
+Textures are re-packed as **BC7** instead of DXT5. The top three rows compare crops;
+the bottom row shows the **compression error amplified 4×** (brighter = more error):
+DXT5 has far more banding/noise, BC7 is nearly clean. On the Pokégear card, PSNR
+rises from **37.5 dB (DXT5) to 46.3 dB (BC7)**.
+
+![DXT5 vs BC7 compression comparison](docs/images/compressao_dxt5_vs_bc7.png)
+
+### Anti-aliasing: off × on (MSAA 8x)
+Same card (Gardevoir ex) tilted in the viewer, before and after enabling MSAA with
+`tweaks/patch_quality.py`.
+
+![Card with and without anti-aliasing](docs/images/antialiasing_contexto.png)
+
+The effect is obvious when you zoom into the **card's outer edge against the
+background** (a pure geometry edge): without AA it becomes a staircase of pixels;
+with MSAA 8x it's a smooth line.
+
+![Edge zoom: staircase without AA, smooth line with AA](docs/images/antialiasing_borda.png)
+
+---
+
+## How it works (overview)
+
+The game stores art as AssetBundles in a local cache, downloaded on demand:
 
 ```
 %LOCALAPPDATA%Low\Unity\pokemon_Pokemon TCG Live\<card_id>\<hash>\__data
 ```
 
-O pipeline lê esse `__data`, extrai a textura, faz o upscale, recomprime e
-grava de volta. Uma cópia 2K durável fica arquivada em `processed/` (fora do
-repo) para reinstalar depois de um update do jogo ou numa máquina nova.
+The pipeline reads that `__data`, extracts the texture, upscales it, re-compresses
+and writes it back. A durable 2K copy is archived in `processed/` (outside the repo)
+so you can reinstall after a game update or on a new machine.
 
-Os `tweaks` operam no `globalgamemanagers` (em
-`...\Pokemon TCG Live_Data\globalgamemanagers`), que guarda o `QualitySettings`.
+The `tweaks` operate on `globalgamemanagers` (at
+`...\Pokemon TCG Live_Data\globalgamemanagers`), which holds `QualitySettings`.
 
-## Pré-requisitos
+## Requirements
 
 - Python 3.10+
-- Pacotes: `pip install -r upscale/requirements.txt` (UnityPy, numpy, Pillow)
-- Modelo Real-ESRGAN: veja `models/README.md`
+- Packages: `pip install -r upscale/requirements.txt` (UnityPy, numpy, Pillow)
+- Real-ESRGAN model: see `models/README.md`
 
-Atalho: `bash upscale/setup_env.sh` prepara o ambiente.
+Shortcut: `bash upscale/setup_env.sh` sets up the environment.
 
-## Uso rápido
+## Quick start
 
-### Upscale das cartas
+### Upscaling cards
 ```bash
-# 1. gera/atualiza o mapa a partir do cache do jogo
-python upscale/build_map.py --cache "<caminho do cache>" --out card_map.csv
+# 1. build/update the map from the game cache
+python upscale/build_map.py --cache "<cache path>" --out card_map.csv
 
-# 2. processa um lote (resumível pelo manifest)
+# 2. process a batch (resumable via the manifest)
 python upscale/run_batch.py --cache "<cache>" --out ./out \
-    --config upscale/configs/v1_hibrido_bc7.json --list lista.txt
+    --config upscale/configs/v1_hibrido_bc7.json --list list.txt
 
-# 3. instala no cache (com backup) e arquiva a versão 2K
+# 3. install into the cache (with backup) and archive the 2K version
 python upscale/install_cache.py --in ./out --cache "<cache>" --archive ./processed
 ```
-`configs/v1_hibrido_bc7.json` é o perfil aprovado das cartas.
-`restore_processed.py` reinstala tudo a partir de `processed/` (ex.: PC novo,
-ou depois que o jogo recriar os bundles).
+`configs/v1_hibrido_bc7.json` is the approved card profile.
+`restore_processed.py` reinstalls everything from `processed/` (e.g. a new PC, or
+after the game recreates the bundles).
 
-### Anti-aliasing e vSync
+### Anti-aliasing and vSync
 ```bash
 GGM="<...>\Pokemon TCG Live_Data\globalgamemanagers"
 
-python tweaks/patch_quality.py --file "$GGM" --show        # ver estado atual
-python tweaks/patch_quality.py --file "$GGM" --aa 8 --vsync 0   # MSAA 8x
-python tweaks/patch_quality.py --file "$GGM" --restore     # reverter
+python tweaks/patch_quality.py --file "$GGM" --show         # show current state
+python tweaks/patch_quality.py --file "$GGM" --aa 8 --vsync 0    # MSAA 8x
+python tweaks/patch_quality.py --file "$GGM" --restore      # revert
 ```
-Detalhes e o raciocínio técnico em `tweaks/README.md`.
+Details and the technical rationale are in `tweaks/README.md`.
 
-## Levar para outro PC / recuperar após perda
+## Moving to another PC / recovering after data loss
 
-O que importa versionar é **este código** — ele reproduz tudo. Na máquina nova:
+What matters is versioning **this code** — it reproduces everything. On the new
+machine:
 
-1. `git clone` deste repo + prepare o ambiente (`setup_env.sh`).
-2. Abra o jogo uma vez para ele baixar as cartas que você usa (ou todas que
-   quiser navegando pela coleção).
-3. Rode o pipeline — ele acha os hashes **daquela** instalação e processa.
+1. `git clone` this repo + set up the environment (`setup_env.sh`).
+2. Open the game once so it downloads the cards you use (or all of them by browsing
+   the collection).
+3. Run the pipeline — it finds the hashes for **that** installation and processes.
 
-> Os bundles 2K de `processed/` são indexados por `hash`, e o hash pode diferir
-> entre instalações. Por isso o caminho limpo em outra máquina é **reprocessar**
-> (rápido e determinístico), não copiar os 11 GB. Guarde esses 11 GB num HD
-> externo/nuvem só como atalho de tempo, não como dependência.
+> The 2K bundles in `processed/` are keyed by `hash`, and the hash can differ
+> between installations. So the clean path on another machine is to **reprocess**
+> (fast and deterministic), not to copy the 11 GB. Keep those 11 GB on an external
+> drive / cloud only as a time-saver, not as a dependency.
 
-## Estrutura
+## Layout
 
 ```
-upscale/        pipeline de cartas e assets
+upscale/        card and asset pipeline
   tcgup/        engine (pipeline, bc3, bc7, esrgan, compat, mipmaps)
-  configs/      perfis de upscale + thresholds de validação
+  configs/      upscale profiles + validation thresholds
   run_batch.py, run_assets.py, build_map.py, install_cache.py, restore_processed.py
-  evaluate.py, compare_runs.py, review_sheet.py   # QA/métricas
-tweaks/         patch_quality.py (AA + vSync) e notas técnicas
-docs/           GUIA.md + referência de métricas dos perfis testados
-models/         instruções do modelo Real-ESRGAN
+  evaluate.py, compare_runs.py, review_sheet.py   # QA/metrics
+  batch/        guarded block-orchestration helpers (see batch/README.md)
+tweaks/         patch_quality.py (AA + vSync) and technical notes
+docs/           GUIA.md + metric reference for the tested profiles
+models/         Real-ESRGAN model instructions
 ```
 
-## Reversão / segurança
+## Reverting / safety
 
-- Cartas: `install_cache.py` guarda backup; `processed/` é a cópia durável.
-- `globalgamemanagers`: `patch_quality.py` cria `.bak` e só altera os bytes
-  previstos (tamanho do arquivo intacto); `--restore` volta ao original.
+- Cards: `install_cache.py` keeps a backup; `processed/` is the durable copy.
+- `globalgamemanagers`: `patch_quality.py` creates a `.bak` and changes only the
+  intended bytes (file size unchanged); `--restore` returns to the original.

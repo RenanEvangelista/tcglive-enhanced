@@ -1,11 +1,11 @@
-# Avaliação — ref-lanczos-bc7
+# Evaluation — ref-lanczos-bc7
 
-- Cartas ok: 5 | erros: 0 | pulados: 0
-- **Veredito: REVISAR**
+- Cards ok: 5 | errors: 0 | skipped: 0
+- **Verdict: REVISAR**
 
-## Medianas
+## Medians
 
-| métrica | mediana |
+| metric | median |
 |---|---|
 | fidelity_psnr | 40.69 |
 | color_shift | 0.075 |
@@ -16,20 +16,20 @@
 | comp_psnr | 47.76 |
 | t_total_s | 7.7 |
 
-## Sinalizações
+## Flags
 
-| regra | cartas | problema | ação sugerida |
+| rule | cards | problem | suggested action |
 |---|---|---|---|
-| FIDELIDADE | 0 | o resultado reduzido a 1024 não bate com o original (conteúdo inventado/alterado) | reduzir blend.esrgan_weight ou trocar para realesr-general-wdn-x4v3 |
-| COR | 0 | a cor média mudou | conferir anti_halo.enabled; testar outro modelo |
-| NITIDEZ | 4 | texto/bordas quase não ganharam nitidez | baixar blend.grad_low (mais área com ESRGAN) ou testar realesr-animevideov3 |
-| TEXTURA | 0 | áreas de textura perderam detalhe (<min) ou ganharam textura inventada (>max) | subir blend.grad_low / reduzir blend.dilate_px / ligar anti_halo |
-| HALO | 0 | o modelo gera muitos halos antes do anti-halo (diagnóstico; estilo de arte não combina) | manter anti_halo ligado; testar realesr-animevideov3 |
-| COMPRESSAO | 0 | perda alta na compressão | aumentar bc7_refine ou verificar o codificador |
+| FIDELITY | 0 | the result downscaled to 1024 does not match the original (invented/altered content) | lower blend.esrgan_weight or switch to realesr-general-wdn-x4v3 |
+| COLOR | 0 | the average color changed | check anti_halo.enabled; try another model |
+| SHARPNESS | 4 | text/edges gained almost no sharpness | lower blend.grad_low (more area via ESRGAN) or try realesr-animevideov3 |
+| TEXTURE | 0 | texture areas lost detail (<min) or gained invented texture (>max) | raise blend.grad_low / lower blend.dilate_px / enable anti_halo |
+| HALO | 0 | the model produces many halos before anti-halo (diagnostic; art style mismatch) | keep anti_halo enabled; try realesr-animevideov3 |
+| COMPRESSION | 0 | high loss in compression | increase bc7_refine or check the encoder |
 
 ## Cartas sinalizadas
 
-- me1_ptbr_186: NITIDEZ
-- sv1_ptbr_186: NITIDEZ
-- sv6_ptbr_095: NITIDEZ
-- swsh9_ptbr_186: NITIDEZ
+- me1_ptbr_186: SHARPNESS
+- sv1_ptbr_186: SHARPNESS
+- sv6_ptbr_095: SHARPNESS
+- swsh9_ptbr_186: SHARPNESS

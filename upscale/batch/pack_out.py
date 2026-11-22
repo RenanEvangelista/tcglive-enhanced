@@ -17,5 +17,5 @@ base='C:\\Users\\renab\\Documents\\TCGLive_Upscale\\_staging\\'
 arr=[{"stagedPath":f'{out}/{p}',"devicePath":base+p} for p in parts]
 arr.append({"stagedPath":f'{out}/rows.tsv',"devicePath":base+'rows.tsv'})
 json.dump(arr,open(f'/home/claude/bigrun/commit_{BLK}.json','w'))
-print("parts:",len(parts),"| entradas:",len(rows))
+print("parts:",len(parts),"| entries:",len(rows))
 print(json.dumps(arr))
