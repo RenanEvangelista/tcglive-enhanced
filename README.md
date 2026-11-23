@@ -4,22 +4,14 @@ Visual-quality and performance improvements for **Pokémon TCG Live** (PC), appl
 on top of the game's own local files — no server access, no network, and fully
 reversible.
 
-Two fronts:
+Two fronts features:
 
 1. **Texture upscaling** (`upscale/`) — card art and assets (playmat, card sleeve,
    coin, set logo) are reprocessed from 1024 to 2048 with a hybrid pipeline
    (Real-ESRGAN on edges + Lanczos on smooth areas, re-encoded as BC7). Result:
    noticeably sharper text and art.
 2. **Quality/performance tweaks** (`tweaks/`) — enables MSAA (anti-aliasing) and
-   lets you toggle vSync, via a surgical byte-patch of `globalgamemanagers`.
-
-> ⚠️ **Legal note / scope.** This repository contains **code, documentation and a
-> few comparison images** — tools that *you* run on *your own* copy of the game. It
-> does **not** distribute the game's assets: no card textures/bundles, no Pokémon
-> TCG Live binaries (`.gitignore` blocks them). The few images in `docs/images/`
-> are small crops used only to illustrate the before/after of the processing. Cards
-> and artwork belong to The Pokémon Company / Nintendo; this is a personal project —
-> **keep the repository private** and use it for your own purposes only.
+   lets you toggle vSync.
 
 ---
 
